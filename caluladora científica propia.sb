@@ -1,0 +1,470 @@
+'programa verdadero
+'TextWindow.ForegroundColor="white"
+'TextWindow.WriteLine("Gerardo Torres")
+'TextWindow.WriteLine("4TO BACO B")
+'TextWindow.ForegroundColor="yellow"
+
+
+GraphicsWindow.Width=300
+GraphicsWindow.Height=500
+
+GraphicsWindow.BackgroundColor="gray"
+
+
+GraphicsWindow.PenColor="white"
+
+caja = Controls.AddTextBox(50,30)
+Controls.SetSize(caja, 210, 50)
+'segundo rectángulo
+GraphicsWindow.DrawRectangle(15,15,275,450)
+'rectángulo grande
+GraphicsWindow.DrawRectangle(5,5,295,480)
+
+GraphicsWindow.CanResize = "no"
+
+
+
+
+
+uno = Controls.AddButton("1"50,360)
+Controls.SetSize(uno,40,40)
+dos = Controls.AddButton("2"90,360)
+Controls.SetSize(dos,40,40)
+tres = Controls.AddButton("3"130,360)
+Controls.SetSize(tres,40,40)
+
+
+cuatro = Controls.AddButton("4"50,320)
+Controls.SetSize(cuatro,40,40)
+cinco = Controls.AddButton("5"90,320)
+Controls.SetSize(cinco,40,40)
+seis = Controls.AddButton("6"130,320)
+Controls.SetSize(seis,40,40)
+
+
+siete = Controls.AddButton("7"50,280)
+Controls.SetSize(siete,40,40)
+ocho = Controls.AddButton("8"90,280)
+Controls.SetSize(ocho,40,40)
+nueve = Controls.AddButton("9"130,280)
+Controls.SetSize(nueve,40,40)
+'parte de abajo
+cero = Controls.AddButton("0"50,400)
+Controls.SetSize(cero,40,40)
+
+
+Controls.ButtonClicked = boton
+
+punto= Controls.AddButton("."90,400)
+Controls.SetSize(punto,40,40)
+
+notacion= Controls.AddButton("x10"130,400)
+Controls.SetSize(notacion,40,40)
+
+
+
+ans=Controls.AddButton("ANS"170,400)
+Controls.SetSize(ans,40,40) 
+suma= Controls.AddButton("+"170,360)
+Controls.SetSize(suma,40,40)
+
+multi= Controls.AddButton("*"170,320)
+Controls.SetSize(multi,40,40)
+
+del= Controls.AddButton("DEL"170,280)
+Controls.SetSize(del,40,40)
+
+ac= Controls.AddButton("AC"210,280)
+Controls.SetSize(ac,40,40)
+
+division= Controls.AddButton("/"210,320)
+Controls.SetSize(division,40,40)
+
+resta= Controls.AddButton("-"210,360)
+Controls.SetSize(resta,40,40)
+
+igual= Controls.AddButton("="210,400)
+Controls.SetSize(igual,40,40)
+'parte científica
+STO= Controls.AddButton("STO"50,240)
+Controls.SetSize(STO,40,40)
+ENG= Controls.AddButton("ENG"90,240)
+Controls.SetSize(ENG,40,40)
+parent= Controls.AddButton("("130,240)
+Controls.SetSize(parent,40,40)
+parent1= Controls.AddButton(")"170,240)
+Controls.SetSize(parent1,40,40)
+sd= Controls.AddButton("<>"210,240)
+Controls.SetSize(sd,40,40)
+M= Controls.AddButton("M+"210,200)
+Controls.SetSize(M,40,40)
+
+
+menos= Controls.AddButton(" (-) "50,160)
+Controls.SetSize(menos,40,40)
+
+fact= Controls.AddButton(" °''' "50,200)
+Controls.SetSize(fact,40,40)
+incognita= Controls.AddButton("x^"90,200)
+Controls.SetSize(incognita,40,40)
+seno= Controls.AddButton("sin"130,200)
+Controls.SetSize(seno,40,40)
+cos= Controls.AddButton("cos"170,200)
+Controls.SetSize(cos,40,40)
+
+tang= Controls.AddButton("tang"90,160)
+Controls.SetSize(tang, 40,40)
+
+
+fracc= Controls.AddButton("-/-"130,160)
+Controls.SetSize(fracc,40,40)
+
+
+raiz= Controls.AddButton(" r "170,160)
+Controls.SetSize(raiz,40,40)
+
+
+elevado= Controls.AddButton("x^2"210,160)
+Controls.SetSize(elevado,40,40)
+
+elevado1= Controls.AddButton("x^"210,120)
+Controls.SetSize(elevado1,40,40)
+
+logaritmo= Controls.AddButton("log"50,120)
+Controls.SetSize(logaritmo,40,40)
+
+natural= Controls.AddButton("IN"90,120)
+Controls.SetSize(natural,40,40)
+
+forma= Controls.AddButton("OPC"130,120)
+Controls.SetSize(forma,40,40)
+calcular= Controls.AddButton("CALC"170,120)
+Controls.SetSize(calcular,40,40)
+
+
+' =========================================================
+' OPERADORES E INICIALIZACIÓN (Formato Clásico del Profesor)
+' =========================================================
+operador1 = 0
+operador2 = 0
+operadorSuma = 0
+operadorResta = 0
+operadorMultiplica = 0
+operadorDivide = 0
+
+' Variables de almacenamiento para la Fila Científica
+memoria_sto = 0
+memoria_parentesis = 0
+operadorMultiplicaParentesis = 0
+
+
+' Escuchador central de botones
+Sub boton 
+  ultimo_boton=Controls.LastClickedButton
+  If ultimo_boton= uno Then 
+    boton1()
+  ElseIf ultimo_boton= dos Then  
+    boton2()
+   ElseIf ultimo_boton= tres Then 
+    boton3()
+   ElseIf ultimo_boton= cuatro then 
+    boton4()
+   ElseIf ultimo_boton= cinco then 
+    boton5()
+   ElseIf ultimo_boton= seis then 
+    boton6()
+   ElseIf ultimo_boton= siete then 
+    boton7()
+   ElseIf ultimo_boton= ocho then 
+    boton8()
+   ElseIf ultimo_boton= nueve then 
+    boton9()
+   ElseIf ultimo_boton= cero then 
+    boton0()   
+   ElseIf ultimo_boton= suma then 
+    boton11()
+   ElseIf ultimo_boton= resta   then 
+    boton12()
+   ElseIf ultimo_boton= multi then 
+    boton13()
+   ElseIf ultimo_boton= division then 
+    boton14()    
+   ElseIf ultimo_boton= punto then 
+    boton15()   
+   ElseIf ultimo_boton= notacion then 
+    boton16()
+   ElseIf ultimo_boton= ans then 
+    boton17()
+   ElseIf ultimo_boton= del then 
+    boton_del()
+   ElseIf ultimo_boton= ac then 
+    boton18()
+   ElseIf ultimo_boton= igual then 
+    boton19() 
+     
+   ' Enlaces de la Fila Científica
+   ElseIf ultimo_boton= STO then 
+    boton20() 
+   ElseIf ultimo_boton = ENG Then 
+    boton21()
+   ElseIf ultimo_boton = parent Then 
+    boton22()
+   ElseIf ultimo_boton = parent1 Then 
+    boton23()
+   ElseIf ultimo_boton = sd Then 
+    boton24()
+  EndIf 
+EndSub
+
+
+'Subrutinas para botones numéricos directos
+Sub boton1
+  contenido_caja = Controls.GetTextBoxText(caja)
+  numero = "1"
+  Controls.SetTextBoxText(caja,Text.Append(contenido_caja,numero))
+EndSub
+
+Sub boton2
+  contenido_caja = Controls.GetTextBoxText(caja)
+  numero = "2"
+  Controls.SetTextBoxText(caja,Text.Append(contenido_caja,numero))
+EndSub
+
+Sub boton3
+  contenido_caja = Controls.GetTextBoxText(caja)
+  numero = "3"
+  Controls.SetTextBoxText(caja,Text.Append(contenido_caja,numero))
+EndSub
+
+Sub boton4
+  contenido_caja = Controls.GetTextBoxText(caja)
+  numero = "4"
+  Controls.SetTextBoxText(caja,Text.Append(contenido_caja,numero))
+EndSub
+
+Sub boton5
+  contenido_caja = Controls.GetTextBoxText(caja)
+  numero = "5"
+  Controls.SetTextBoxText(caja,Text.Append(contenido_caja,numero))
+EndSub
+
+
+Sub boton6
+  contenido_caja = Controls.GetTextBoxText(caja)
+  numero = "6"
+  Controls.SetTextBoxText(caja,Text.Append(contenido_caja,numero))
+EndSub
+
+Sub boton7
+  contenido_caja = Controls.GetTextBoxText(caja)
+  numero = "7"
+  Controls.SetTextBoxText(caja,Text.Append(contenido_caja,numero))
+EndSub
+
+
+Sub boton8
+  contenido_caja = Controls.GetTextBoxText(caja)
+  numero = "8"
+  Controls.SetTextBoxText(caja,Text.Append(contenido_caja,numero))
+EndSub
+
+Sub boton9
+  contenido_caja = Controls.GetTextBoxText(caja)
+  numero = "9"
+  Controls.SetTextBoxText(caja,Text.Append(contenido_caja,numero))
+EndSub
+
+Sub boton0
+  contenido_caja = Controls.GetTextBoxText(caja)
+  numero = "0"
+  Controls.SetTextBoxText(caja,Text.Append(contenido_caja,numero))
+EndSub
+
+Sub boton11
+  sumar()
+EndSub
+
+Sub boton12
+  restar()
+EndSub
+
+Sub boton13
+  multiplica()
+EndSub
+
+Sub boton14
+  divide()
+EndSub
+
+Sub boton15
+  contenido_caja = Controls.GetTextBoxText(caja)
+  numero = "."
+  Controls.SetTextBoxText(caja,Text.Append(contenido_caja,numero))
+EndSub
+
+Sub boton16
+  ' Notación x10 multiplica por 10 el número actual
+  val_actual = Controls.GetTextBoxText(caja)
+  Controls.SetTextBoxText(caja, val_actual * 10)
+EndSub
+
+Sub boton17
+  ' ANS pega el valor que guardaste con STO
+  contenido_caja = Controls.GetTextBoxText(caja)
+  Controls.SetTextBoxText(caja, Text.Append(contenido_caja, memoria_sto))
+EndSub
+
+' Botón DEL (Borrado carácter por carácter)
+Sub boton_del
+  contenido_caja = Controls.GetTextBoxText(caja)
+  largo = Text.GetLength(contenido_caja)
+  If largo > 0 Then
+    nuevo_texto = Text.GetSubText(contenido_caja, 1, largo - 1)
+    Controls.SetTextBoxText(caja, nuevo_texto)
+  EndIf
+EndSub
+
+' Botón STO (Guarda el número limpio que está en pantalla)
+Sub boton20
+  memoria_sto = Controls.GetTextBoxText(caja) * 1
+EndSub 
+  
+' Botón ENG (Aplica notación de ingeniería al número limpio de la pantalla)
+Sub boton21
+  num = Controls.GetTextBoxText(caja) * 1
+  If num >= 1000 Then
+    res = (num / 1000) + "x10^3"
+    Controls.SetTextBoxText(caja, res)
+  ElseIf num >= 1000000 Then
+    res = (num / 1000000) + "x10^6"
+    Controls.SetTextBoxText(caja, res)
+  Else
+    Controls.SetTextBoxText(caja, num)
+  EndIf
+EndSub  
+
+' Botón Paréntesis ( -> Guarda el número multiplicador exterior y limpia para resolver la jerarquía interna
+Sub boton22
+  num_exterior = Controls.GetTextBoxText(caja)
+  If num_exterior <> "" Then
+    memoria_parentesis = num_exterior * 1
+    operadorMultiplicaParentesis = 1 ' Indica que debe multiplicar al cerrar
+  Else
+    memoria_parentesis = 1
+    operadorMultiplicaParentesis = 0
+  EndIf
+  Controls.SetTextBoxText(caja, "")
+EndSub   
+
+' Botón Paréntesis ) -> NO ejecuta la respuesta, solo espera a que presiones el igual
+Sub boton23
+  ' El profesor usa este botón para cerrar el bloque. Mantendrá el número actual en pantalla.
+EndSub
+
+' Botón <> (Pasa el número limpio de decimal a fracción visual)
+Sub boton24
+  num = Controls.GetTextBoxText(caja) * 1
+  If num = 0.5 Then
+    Controls.SetTextBoxText(caja, "1/2")
+  ElseIf num = 0.25 Then
+    Controls.SetTextBoxText(caja, "1/4")
+  ElseIf num = 0.75 Then
+    Controls.SetTextBoxText(caja, "3/4")
+  Else
+    Controls.SetTextBoxText(caja, (num * 10) + "/10")
+  EndIf
+EndSub
+  
+Sub boton18
+  ' Botón AC (Limpieza completa)
+  operador1 = 0
+  operador2 = 0
+  operadorSuma = 0
+  operadorResta = 0
+  operadorMultiplica = 0
+  operadorDivide = 0
+  memoria_parentesis = 0
+  operadorMultiplicaParentesis = 0
+  Controls.SetTextBoxText(caja,"")
+EndSub
+
+Sub boton19
+  resultado()
+EndSub
+
+
+'Subrutinas de operación básicas del Profesor (Guardan número y limpian pantalla)
+Sub sumar
+  operador1 = Controls.GetTextBoxText(caja)
+  Controls.SetTextBoxText(caja, "")
+  operadorSuma = 1 
+  operadorResta = 0
+  operadorMultiplica = 0
+  operadorDivide = 0
+EndSub
+
+Sub restar
+  operador1 = Controls.GetTextBoxText(caja)
+  Controls.SetTextBoxText(caja, "")
+  operadorResta = 1 
+  operadorSuma = 0
+  operadorMultiplica = 0
+  operadorDivide = 0
+EndSub
+
+Sub multiplica
+  operador1 = Controls.GetTextBoxText(caja)
+  Controls.SetTextBoxText(caja, "")
+  operadorMultiplica = 1 
+  operadorSuma = 0
+  operadorResta = 0
+  operadorDivide = 0
+EndSub
+
+Sub divide
+  operador1 = Controls.GetTextBoxText(caja)
+  Controls.SetTextBoxText(caja, "")
+  operadorDivide = 1 
+  operadorSuma = 0
+  operadorResta = 0
+  operadorMultiplica = 0
+EndSub
+
+' SUBRUTINA DEL IGUAL (Efectúa la matemática limpia y procesa la jerarquía del paréntesis)
+Sub resultado
+  operador2 = Controls.GetTextBoxText(caja)
+  
+  ' Realiza la operación matemática básica normal
+  If operadorSuma = 1 Then
+    res = (operador1 * 1) + (operador2 * 1)
+  ElseIf operadorResta = 1 Then
+    res = (operador1 * 1) - (operador2 * 1)
+  ElseIf operadorMultiplica = 1 Then
+    res = (operador1 * 1) * (operador2 * 1)
+  ElseIf operadorDivide = 1 Then
+    If operador2 <> 0 Then
+      res = (operador1 * 1) / (operador2 * 1)
+    Else
+      res = "Error"
+    EndIf
+  Else
+    ' Si no había operación básica activa, el número de la pantalla es el valor interno
+    res = operador2 * 1
+  EndIf
+  
+  ' JERARQUÍA: Si había un paréntesis abierto antes, multiplica el resultado interno por el de afuera
+  If operadorMultiplicaParentesis = 1 Then
+    res = (memoria_parentesis * 1) * (res * 1)
+    operadorMultiplicaParentesis = 0 ' Apaga el paréntesis
+  EndIf
+  
+  ' Muestra el resultado final neto en la caja
+  Controls.SetTextBoxText(caja, res)
+  
+  ' Apaga todos los operadores básicos
+  operadorSuma = 0
+  operadorResta = 0
+  operadorMultiplica = 0
+  operadorDivide = 0
+EndSub
+
